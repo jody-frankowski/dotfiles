@@ -239,3 +239,14 @@ command_rewrite_on_space() {
 }
 zle -N command_rewrite_on_space
 bindkey ' ' command_rewrite_on_space
+
+# Replace ~? with ~/
+function tilde-slash-fix {
+    if [[ $LBUFFER = *" ~" ]]; then
+        LBUFFER+=/
+    else
+        LBUFFER+=?
+    fi
+}
+zle -N tilde-slash-fix
+bindkey '?' tilde-slash-fix

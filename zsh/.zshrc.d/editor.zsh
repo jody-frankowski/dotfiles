@@ -193,45 +193,40 @@ bindkey "$key_info[Escape]$key_info[Backspace]" backward-kill-dir
 bindkey "$key_info[Escape]^H"                   backward-kill-dir
 
 # Rewrite some mistakenly typed commands
-typeset -A COMMAND_REWRITE_TABLE=(
+typeset -gA COMMAND_REWRITE_TABLE=(
   brwe brew
   bwre brew
   gti  git
   sl   ls
   tdlr tldr
 )
-COMMAND_SEPARATORS=('|' '||' '&&' ';')
+typeset -ga COMMAND_SEPARATORS=('|' '|&' '||' '&&' '&' ';' $'\n' '(' '{')
 command_rewrite_on_space() {
-    # NOTE Doesn't support replacements in nested commands contexts ($() & ``)
-    local buf="$BUFFER"
-    local -a parts
-    parts=("${(z)buf}") # Split on high-level token parsed
+    # NOTE: Doesn't support replacements in nested command contexts ($() & ``)
+    if [[ -n $LBUFFER && $LBUFFER != *[[:space:]] ]]; then
+        local -a parts=("${(z)LBUFFER}")
 
-    # Find the last command token: Scan backwards to last separator
-    local cmd_index=${#parts}
-    local i s
-    for (( i=${#parts}; i>0; i-- )); do
-        if (( $COMMAND_SEPARATORS[(Ie)${parts[i]}] )); then
-            cmd_index=$((i+1))
-            break
-        fi
-    done
+        # Find the start of the current command (after the last separator)
+        local cmd_index=1
+        local i
+        for (( i=${#parts}; i>0; i-- )); do
+            if (( ${COMMAND_SEPARATORS[(Ie)${parts[i]}]} )); then
+                cmd_index=$((i + 1))
+                break
+            fi
+        done
 
-    # Skip leading env vars assignments after separator
-    while (( cmd_index <= ${#parts} )) && [[ ${parts[cmd_index]} == *=* ]]; do
-        ((cmd_index++))
-    done
+        # Skip leading env var assignments after separator
+        while (( cmd_index <= ${#parts} )) && [[ ${parts[cmd_index]} =~ '^[A-Za-z_][A-Za-z0-9_]*=' ]]; do
+            ((cmd_index++))
+        done
 
-    # Rebuild command while replacing command token if needed
-    if (( cmd_index <= ${#parts} )); then
-        local cmd=${parts[cmd_index]}
-        if (( ${+COMMAND_REWRITE_TABLE[$cmd]} )); then
-            parts[cmd_index]=${COMMAND_REWRITE_TABLE[$cmd]}
-
-            BUFFER=""
-            [[ $buf == ' '* ]] && BUFFER=" "
-            BUFFER+="${(j: :)parts}"
-            CURSOR=${#BUFFER}
+        # Only rewrite if the token immediately before the cursor is the command itself
+        if (( cmd_index == ${#parts} )); then
+            local cmd=${parts[cmd_index]}
+            if (( ${+COMMAND_REWRITE_TABLE[$cmd]} )); then
+                LBUFFER="${LBUFFER%"$cmd"}${COMMAND_REWRITE_TABLE[$cmd]}"
+            fi
         fi
     fi
 

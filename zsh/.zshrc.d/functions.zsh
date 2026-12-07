@@ -148,6 +148,34 @@ dig () {
     command dig ${${@#*://}%%/*}
 }
 
+# Print the relative audio stream index (0, 1, ...) of the first lossless audio stream.
+# Returns 1 if none is found.
+_find-lossless-stream () {
+    emulate -L zsh
+    local input=$1
+    local codec profile
+    local -i idx=0
+
+    while IFS=, read -r codec profile; do
+        profile=${profile//\"/}
+        case $codec in
+            flac|alac|truehd|mlp|wavpack|ape|tta|tak|shorten|als|wmalossless|dst|dsd_*|pcm_(s|u|f|bluray|dvd|lxf)*)
+                print -r -- $idx
+                return 0
+                ;;
+            dts)
+                if [[ $profile == 'DTS-HD MA'* ]]; then
+                    print -r -- $idx
+                    return 0
+                fi
+                ;;
+        esac
+        (( idx++ ))
+    done < <(ffprobe -v error -select_streams a -show_entries stream=codec_name,profile \
+                     -of csv=p=0 -i "$input")
+
+    return 1
+}
 encode-flac () {
     emulate -L zsh
     local -a opt_output opt_strip
@@ -162,11 +190,33 @@ encode-flac () {
 
     local output=${opt_output[-1]:-${input:r}.flac}
     local tmp="${output:h}/.${output:t:r}.$$.flac"
+    local tmp_in="${tmp:r}.in.flac"
     local tmp2="${tmp:r}.stripped.flac"
+    local flac_src=$input
 
     {
+        if [[ ${(L)input:e} == (mkv|mka|m2ts) ]]; then
+            local idx
+            idx=$(_find-lossless-stream "$input") || {
+                print -ru2 "$0: no lossless audio stream in: $input"
+                return 1
+            }
+
+            local -a meta_args
+            if (( $#opt_strip )); then
+                meta_args=( -map_metadata -1 -map_chapters -1 )
+            else
+                meta_args=( -map_metadata 0 -map_metadata:s -1 )
+            fi
+
+            ffmpeg -nostdin -hide_banner -loglevel error -stats -y -i "$input" \
+                   -map 0:a:$idx $meta_args -c:a flac -compression_level 0 \
+                   "$tmp_in" || return 1
+            flac_src=$tmp_in
+        fi
+
         flac --best --verify --exhaustive-model-search --qlp-coeff-precision-search \
-             --force -o "$tmp" "$input" || return 1
+             --force -o "$tmp" "$flac_src" || return 1
 
         if (( $#opt_strip )); then
             ffmpeg -nostdin -loglevel error -y -i "$tmp" -map 0:a -c copy \
@@ -178,7 +228,7 @@ encode-flac () {
             mv -f -- "$tmp" "$output"
         fi
     } always {
-        rm -f -- "$tmp" "$tmp2"
+        rm -f -- "$tmp_in" "$tmp" "$tmp2"
     }
 }
 encode-opus () {
@@ -197,9 +247,17 @@ encode-opus () {
     local tmp="${output:h}/.${output:t:r}.$$.opus"
     local tmp2="${tmp:r}.stripped.opus"
 
-    # Channel count of the first audio stream (ffprobe ships with ffmpeg)
+    local idx=0
+    if [[ ${(L)input:e} == (mkv|mka|m2ts) ]]; then
+        idx=$(_find-lossless-stream "$input") || {
+            print -ru2 "$0: no lossless audio stream in: $input"
+            return 1
+        }
+    fi
+
+    # Channel count of the selected audio stream (ffprobe ships with ffmpeg)
     local ch
-    ch=$(ffprobe -v error -select_streams a:0 -show_entries stream=channels \
+    ch=$(ffprobe -v error -select_streams a:$idx -show_entries stream=channels \
                  -of csv=p=0 -i "$input") || return 1
     [[ $ch == <1-> ]] || { print -ru2 "$0: no audio stream in: $input"; return 1 }
     # Mapping family 1 supports at most 8 channels; aformat below downmixes larger layouts to 7.1
@@ -240,7 +298,7 @@ encode-opus () {
 
     {
         ffmpeg -nostdin -hide_banner -loglevel error -stats -y -i "$input" \
-               -map 0:a:0 $meta_args -af $filters $enc_args \
+               -map 0:a:$idx $meta_args -af $filters $enc_args \
                "$tmp" || return 1
         if (( $#opt_strip )); then
             # ffmpeg always writes an ENCODER tag when encoding; remux to drop it
@@ -280,7 +338,7 @@ _encode-audio-dir () {
     local file out failed=0
     local -a outs
     for file in "$input"/*(N); do
-        if [[ -f $file && ${(L)file:e} == (flac|mka|wav) ]]; then
+        if [[ -f $file && ${(L)file:e} == (flac|mka|mkv|m2ts|wav) ]]; then
             out="$output/${file:t:r}.$ext"
             if (( ${outs[(Ie)$out]} )); then
                 print -ru2 "$name: skipping $file: $out already written"
@@ -297,25 +355,36 @@ _encode-audio-dir () {
         fi
     done
 
-    [[ "$ext" == flac ]] && {
-        print -ru2 Before:
-        du -ch *.wav | tail -n1
-        print -ru2 After:
-        du -ch *.flac | tail -n1
+    local -a before_files after_files
+    if [[ "$ext" == flac ]]; then
+        before_files=( *.(wav|mka|mkv|m2ts)(N) )
+        after_files=( *.flac(N) )
+        if (( $#before_files )); then
+            print -ru2 Before:
+            du -ch -- $before_files | tail -n1
+        fi
+        if (( $#after_files )); then
+            print -ru2 After:
+            du -ch -- $after_files | tail -n1
+        fi
 
-        rm -f  *.wav(N)
-    }
+        rm -f -- *.(wav|mka)(N)
+    elif [[ "$ext" == opus ]]; then
+        before_files=( *.(flac|mka|mkv|m2ts|wav)(N) )
+        after_files=( *.opus(N) )
+        if (( $#before_files )); then
+            print -ru2 Before:
+            du -ch -- $before_files | tail -n1
+        fi
+        if (( $#after_files )); then
+            print -ru2 After:
+            du -ch -- $after_files | tail -n1
+        fi
 
-    [[ "$ext" == opus ]] && {
-        print -ru2 Before:
-        du -ch *.(flac|mka|wav) | tail -n1
-        print -ru2 After:
-        du -ch *.opus | tail -n1
+        rm -f -- *.(flac|mka|wav)(N)
+    fi
 
-        rm -f  *.(flac|mka|wav)(N)
-    }
-
-    rm -f  *.(cue|jpg|jpeg|log|m3u|nfo|sfv)(N)
+    rm -f -- *.(cue|jpg|jpeg|log|m3u|nfo|sfv)(N)
 
     return $failed
 }
@@ -334,7 +403,7 @@ _encode-audio () {
             _arguments \
                 '(-o --output)'{-o,--output}"[Output file]:Output file:_files -g '*.(#i)${ext}(-.)'" \
                 '(-s --strip)'{-s,--strip}'[Strip all metadata]' \
-                "1:Input file:_files -g '*.(#i)(wav|flac|aif|aiff)(-.)'"
+                "1:Input file:_files -g '*.(#i)(wav|flac|aif|aiff|mka|mkv|m2ts)(-.)'"
             ;;
     esac
 }

@@ -254,10 +254,11 @@ if ./base/.usr/bin/_onmacos ; then
     ## Compose key
     # /!\ This requires Karabiner's `right_command -> non_us_backslash` mapping
     # /!\ Symlinking doesn't work for this file
-    # Disable the character palette when holding a key (applications need to be restarted)
     [[ -d ~/"Library/Keyboard Layouts" ]] || mkdir -p ~/"Library/Keyboard Layouts"
     cp -f _macos-misc/ME.keylayout ~/"Library/Keyboard Layouts"
     _macos-misc/install-keylayout.swift
+
+    # Disable the accent character menu when holding a key (applications need to be restarted)
     defaults write -g ApplePressAndHoldEnabled -bool false
 
     ### pinentry-mac

@@ -49,6 +49,7 @@ if ./base/.usr/bin/_onmacos ; then
         automake # Provides aclocal
         pkgconf  # Provides pkg-config
 
+        7zip
         atool
         atuin
         bfs
@@ -75,7 +76,6 @@ if ./base/.usr/bin/_onmacos ; then
         myrepos
         ncdu
         neovim
-        p7zip
         pass
         pass-otp
         pinentry-mac

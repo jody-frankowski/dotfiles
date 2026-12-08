@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE keyboard PUBLIC "" "file://localhost/System/Library/DTDs/KeyboardLayout.dtd">
+
+<!--
+ME Keyboard Layout (v1.0)
+Spec: Apple Technical Note TN2056 (KeyboardLayout.dtd)
+
+Target Setup:
+  - Physical keyboards: ANSI QWERTY, ISO QWERTY, ISO AZERTY (all mapped to U.S. QWERTY)
+  - Karabiner Virtual Keyboard set to ANSI: Top-left key (left of 1) on all physical keyboards
+    (ANSI and ISO) sends grave_accent_and_tilde → code="50" → ` / ~.
+  - Karabiner remaps:
+      * Caps Lock      -> Esc / Ctrl (no Caps Lock layers in this layout)
+      * Right Command  -> § (non_us_backslash, key code 10) -> Compose trigger (⎄)
+
+Layout Layers:
+  - Normal / Shift / Option / Option+Shift / Option+Cmd / Control:
+      Matches Apple's standard "U.S." layout, including standard Option deadkeys
+      (⌥` grave, ⌥e acute, ⌥i circumflex, ⌥n tilde, ⌥u diaeresis).
+  - Compose (⎄ via § / Right Command):
+      Works everywhere, including terminals where Option is configured as Meta.
+
+Compose Quick Reference (⎄ + keys):
+  - Accents (FR/EN/DE + ~ + ring):
+      ' + vowel  -> acute (é)       ` + vowel -> grave (è)
+      ^ + vowel  -> circumflex (ê)  " + vowel -> diaeresis (ë)
+      , + c/C    -> cedilla (ç/Ç)   ~ + a/n/o -> tilde (ñ/ã/õ)
+      o + a/A    -> ring (å/Å)      / + o/O   -> slash (ø/Ø)
+      s s / S S  -> ß / ẞ           a e / A E -> æ / Æ         o e / O E -> œ / Œ
+  - Punctuation & Typography:
+      § / o s    -> §               space space -> NBSP        . .       -> …
+      - - .      -> – (en dash)     - - -       -> — (em dash) . - / - . -> ·
+      . = / = .  -> •               < < / > >   -> « / »       . < / . > -> ‹ / ›
+      < ' / > '  -> ‘ / ’           < " / > "   -> “ / ”       , ' / , " -> ‚ / „
+      ! ! / ? ?  -> ¡ / ¿           ! ? / ? !   -> ‽ / ⸘       P P       -> ¶
+      % o        -> ‰               o o         -> °           # #       -> ♯
+      o c / o r  -> © / ®           t m / T M   -> ™           N o       -> №
+  - Math, Arrows & Symbols:
+      = / or / = -> ≠               < = / > =   -> ≤ / ≥       + - / - + -> ±
+      ~ ~ or ~ = -> ≈               : - / - :   -> ÷           x x       -> ×
+      , - / - ,  -> ¬               O O         -> ∞           { }       -> ∅
+      v / / x /  -> ✓ / ✗           < - / - >   -> ← / →       < >       -> ↔
+      = < / = >  -> ⇐ / ⇒           ^ | / v |   -> ↑ / ↓
+  - Numbers, Scripts & Currencies:
+      Fractions:    1 2 -> ½, 1 3 -> ⅓, 2 3 -> ⅔, 1 4 -> ¼, 3 4 -> ¾, ...
+      Superscripts: ^ 0-9+-()=, ^ ^ aeino, ^ _ ao
+      Subscripts:   _ 0-9+-()=
+      Currencies:   = E -> €, - L -> £, = Y -> ¥, | c -> ¢, o x -> ¤
+  - Greek (lower -> lower, UPPER -> UPPER):
+      d e / D E -> δ / Δ    l a / L A -> λ / Λ    m u / M U -> μ / Μ
+      o m / O M -> ω / Ω    p i / P I -> π / Π
+  - macOS Keycaps:
+      c m d -> ⌘    o p t -> ⌥    c t l -> ⌃    s h f -> ⇧    e s c -> ⎋    t a b -> ⇥
+-->
+
+<keyboard group="126" id="-1" name="ME" maxout="3">
+  <layouts>
+    <layout first="0" last="255" modifiers="commonModifiers" mapSet="ANSI"/>
+  </layouts>
+
+  <modifierMap id="commonModifiers" defaultIndex="5">
+    <keyMapSelect mapIndex="0">
+      <modifier keys="caps?"/>
+      <modifier keys="anyShift? caps? command"/>
+    </keyMapSelect>
+    <keyMapSelect mapIndex="1">
+      <modifier keys="anyShift caps?"/>
+    </keyMapSelect>
+    <keyMapSelect mapIndex="2">
+      <modifier keys="caps? anyOption"/>
+    </keyMapSelect>
+    <keyMapSelect mapIndex="3">
+      <modifier keys="anyShift caps? anyOption command?"/>
+    </keyMapSelect>
+    <keyMapSelect mapIndex="4">
+      <modifier keys="caps? anyOption command"/>
+    </keyMapSelect>
+    <keyMapSelect mapIndex="5">
+      <modifier keys="anyShift? caps? anyOption? command? control"/>
+    </keyMapSelect>
+  </modifierMap>
+
+  <!-- Shared non-alphanumeric keys (Return, Tab, Nav, Numpad, F-keys) -->
+  <keyMapSet id="base">
+    <keyMap index="0">
+      <key code="36" output="&#x000D;"/><!-- CR -->
+      <key code="48" output="&#x0009;"/><!-- TAB -->
+      <key code="51" output="&#x0008;"/><!-- BS -->
+      <key code="52" output="&#x0003;"/><!-- ETX (Enter) -->
+      <key code="53" output="&#x001B;"/><!-- ESC -->
+      <key code="64" output="&#x0010;"/>
+      <key code="65" output="."/><!-- numpad -->
+      <key code="66" output="&#x001D;"/><!-- GS -->
+      <key code="67" output="*"/><!-- numpad -->
+      <key code="69" output="+"/><!-- numpad -->
+      <key code="70" output="&#x001C;"/><!-- FS -->
+      <key code="71" output="&#x001B;"/><!-- Clear / ESC -->
+      <key code="72" output="&#x001F;"/><!-- US -->
+      <key code="75" output="/"/><!-- numpad -->
+      <key code="76" output="&#x0003;"/><!-- numpad Enter -->
+      <key code="77" output="&#x001E;"/><!-- RS -->
+      <key code="78" output="-"/><!-- numpad -->
+      <key code="79" output="&#x0010;"/>
+      <key code="80" output="&#x0010;"/>
+      <key code="81" output="="/><!-- numpad -->
+      <key code="82" output="0"/><!-- numpad -->
+      <key code="83" output="1"/><!-- numpad -->
+      <key code="84" output="2"/><!-- numpad -->
+      <key code="85" output="3"/><!-- numpad -->
+      <key code="86" output="4"/><!-- numpad -->
+      <key code="87" output="5"/><!-- numpad -->
+      <key code="88" output="6"/><!-- numpad -->
+      <key code="89" output="7"/><!-- numpad -->
+      <key code="91" output="8"/><!-- numpad -->
+      <key code="92" output="9"/><!-- numpad -->
+      <key code="96" output="&#x0010;"/>
+      <key code="97" output="&#x0010;"/>
+      <key code="98" output="&#x0010;"/>
+      <key code="99" output="&#x0010;"/>
+      <key code="100" output="&#x0010;"/>
+      <key code="101" output="&#x0010;"/>
+      <key code="102" output="&#x0010;"/>
+      <key code="103" output="&#x0010;"/>
+      <key code="104" output="&#x0010;"/>
+      <key code="105" output="&#x0010;"/>
+      <key code="106" output="&#x0010;"/>
+      <key code="107" output="&#x0010;"/>
+      <key code="108" output="&#x0010;"/>
+      <key code="109" output="&#x0010;"/>
+      <key code="110" output="&#x0010;"/>
+      <key code="111" output="&#x0010;"/>
+      <key code="112" output="&#x0010;"/>
+      <key code="113" output="&#x0010;"/>
+      <key code="114" output="&#x0005;"/><!-- ENQ (Help) -->
+      <key code="115" output="&#x0001;"/><!-- SOH (Home) -->
+      <key code="116" output="&#x000B;"/><!-- VT (Page Up) -->
+      <key code="117" output="&#x007F;"/><!-- &#x007F; : DELETE -->
+      <key code="118" output="&#x0010;"/>
+      <key code="119" output="&#x0004;"/><!-- EOT (End) -->
+      <key code="120" output="&#x0010;"/>
+      <key code="121" output="&#x000C;"/><!-- FF (Page Down) -->
+      <key code="122" output="&#x0010;"/>
+      <key code="123" output="&#x001C;"/><!-- Left -->
+      <key code="124" output="&#x001D;"/><!-- Right -->
+      <key code="125" output="&#x001F;"/><!-- Down -->
+      <key code="126" output="&#x001E;"/><!-- Up -->
+    </keyMap>
+  </keyMapSet>
+
+  <keyMapSet id="ANSI">
+    <!-- 0: Normal / Command -->
+    <keyMap index="0" baseMapSet="base" baseIndex="0">
+      <key code="0" action="a"/>
+      <key code="1" action="s"/>
+      <key code="2" action="d"/>
+      <key code="3" action="f"/>
+      <key code="4" action="h"/>
+      <key code="5" output="g"/>
+      <key code="6" output="z"/>
+      <key code="7" action="x"/>
+      <key code="8" action="c"/>
+      <key code="9" action="v"/>
+      <key code="10" action="§"/><!-- § (ISO / Karabiner right-cmd -> Compose ⎄) -->
+      <key code="11" action="b"/>
+      <key code="12" output="q"/>
+      <key code="13" output="w"/>
+      <key code="14" action="e"/>
+      <key code="15" action="r"/>
+      <key code="16" action="y"/>
+      <key code="17" action="t"/>
+      <key code="18" action="1"/>
+      <key code="19" action="2"/>
+      <key code="20" action="3"/>
+      <key code="21" action="4"/>
+      <key code="22" action="6"/>
+      <key code="23" action="5"/>
+      <key code="24" action="="/>
+      <key code="25" action="9"/>
+      <key code="26" action="7"/>
+      <key code="27" action="-"/>
+      <key code="28" action="8"/>
+      <key code="29" action="0"/>
+      <key code="30" output="]"/>
+      <key code="31" action="o"/>
+      <key code="32" action="u"/>
+      <key code="33" output="["/>
+      <key code="34" action="i"/>
+      <key code="35" action="p"/>
+      <key code="37" action="l"/>
+      <key code="38" output="j"/>
+      <key code="39" action="apos"/>
+      <key code="40" output="k"/>
+      <key code="41" output=";"/>
+      <key code="42" output="\"/>
+			<key code="43" action=","/>
+			<key code="44" action="/"/>
+			<key code="45" action="n"/>
+			<key code="46" action="m"/>
+			<key code="47" action="."/>
+			<key code="49" action=" "/>
+			<key code="50" action="`"/>
+		</keyMap>
+
+		<!-- 1: Shift -->
+		<keyMap index="1" baseMapSet="base" baseIndex="0">
+			<key code="0" action="A"/>
+			<key code="1" action="S"/>
+			<key code="2" action="D"/>
+			<key code="3" output="F"/>
+			<key code="4" output="H"/>
+			<key code="5" output="G"/>
+			<key code="6" output="Z"/>
+			<key code="7" output="X"/>
+			<key code="8" action="C"/>
+			<key code="9" output="V"/>
+			<key code="10" output="±"/>
+			<key code="11" output="B"/>
+			<key code="12" output="Q"/>
+			<key code="13" output="W"/>
+			<key code="14" action="E"/>
+			<key code="15" action="R"/>
+			<key code="16" action="Y"/>
+			<key code="17" action="T"/>
+			<key code="18" action="!"/>
+			<key code="19" output="@"/>
+			<key code="20" action="#"/>
+			<key code="21" output="$"/>
+			<key code="22" action="^"/>
+			<key code="23" action="%"/>
+			<key code="24" action="+"/>
+			<key code="25" action="("/>
+			<key code="26" output="&#x0026;"/>
+			<key code="27" action="_"/>
+			<key code="28" output="*"/>
+			<key code="29" action=")"/>
+			<key code="30" action="}"/>
+			<key code="31" action="O"/>
+			<key code="32" action="U"/>
+			<key code="33" action="{"/>
+			<key code="34" action="I"/>
+			<key code="35" action="P"/>
+			<key code="37" action="L"/>
+			<key code="38" output="J"/>
+			<key code="39" action="quot"/>
+			<key code="40" output="K"/>
+			<key code="41" action=":"/>
+			<key code="42" action="|"/>
+			<key code="43" action="lt"/>
+			<key code="44" action="?"/>
+			<key code="45" action="N"/>
+			<key code="46" action="M"/>
+			<key code="47" action="gt"/>
+			<key code="49" action=" "/>
+			<key code="50" action="~"/>
+			<key code="66" output="*"/>
+			<key code="70" output="+"/>
+			<key code="72" output="="/>
+			<key code="77" output="/"/>
+		</keyMap>
+
+		<!-- 2: Option -->
+		<keyMap index="2" baseMapSet="base" baseIndex="0">
+			<key code="0" output="å"/>
+			<key code="1" output="ß"/>
+			<key code="2" output="∂"/>
+			<key code="3" output="ƒ"/>
+			<key code="4" output="˙"/>
+			<key code="5" output="©"/>
+			<key code="6" output="Ω"/>
+			<key code="7" output="≈"/>
+			<key code="8" output="ç"/>
+			<key code="9" output="√"/>
+			<key code="10" output="§"/>
+			<key code="11" output="∫"/>
+			<key code="12" output="œ"/>
+			<key code="13" output="∑"/>
+			<key code="14" action="⌥e"/>
+			<key code="15" output="®"/>
+			<key code="16" output="¥"/>
+			<key code="17" output="†"/>
+			<key code="18" output="¡"/>
+			<key code="19" output="™"/>
+			<key code="20" output="£"/>
+			<key code="21" output="¢"/>
+			<key code="22" output="§"/>
+			<key code="23" output="∞"/>
+			<key code="24" output="≠"/>
+			<key code="25" output="ª"/>
+			<key code="26" output="¶"/>
+			<key code="27" output="–"/>
+			<key code="28" output="•"/>
+			<key code="29" output="º"/>
+			<key code="30" output="‘"/>
+			<key code="31" output="ø"/>
+			<key code="32" action="⌥u"/>
+			<key code="33" output="“"/>
+			<key code="34" action="⌥i"/>
+			<key code="35" output="π"/>
+			<key code="37" output="¬"/>
+			<key code="38" output="∆"/>
+			<key code="39" output="æ"/>
+			<key code="40" output="˚"/>
+			<key code="41" output="…"/>
+			<key code="42" output="«"/>
+			<key code="43" output="≤"/>
+			<key code="44" output="÷"/>
+			<key code="45" action="⌥n"/>
+			<key code="46" output="µ"/>
+			<key code="47" output="≥"/>
+			<key code="49" output="&#x00A0;"/><!-- NO-BREAK SPACE -->
+			<key code="50" action="⌥`"/>
+		</keyMap>
+
+		<!-- 3: Option+Shift -->
+		<keyMap index="3" baseMapSet="base" baseIndex="0">
+			<key code="0" output="Å"/>
+			<key code="1" output="Í"/>
+			<key code="2" output="Î"/>
+			<key code="3" output="Ï"/>
+			<key code="4" output="Ó"/>
+			<key code="5" output="˝"/>
+			<key code="6" output="¸"/>
+			<key code="7" output="˛"/>
+			<key code="8" output="Ç"/>
+			<key code="9" output="◊"/>
+			<key code="10" output="±"/>
+			<key code="11" output="ı"/>
+			<key code="12" output="Œ"/>
+			<key code="13" output="„"/>
+			<key code="14" output="´"/>
+			<key code="15" output="‰"/>
+			<key code="16" output="Á"/>
+			<key code="17" output="ˇ"/>
+			<key code="18" output="⁄"/>
+			<key code="19" output="€"/>
+			<key code="20" output="‹"/>
+			<key code="21" output="›"/>
+			<key code="22" output="ﬂ"/>
+			<key code="23" output="ﬁ"/>
+			<key code="24" output="±"/>
+			<key code="25" output="·"/>
+			<key code="26" output="‡"/>
+			<key code="27" output="—"/>
+			<key code="28" output="°"/>
+			<key code="29" output="‚"/>
+			<key code="30" output="’"/>
+			<key code="31" output="Ø"/>
+			<key code="32" output="¨"/>
+			<key code="33" output="”"/>
+			<key code="34" output="ˆ"/>
+			<key code="35" output="∏"/>
+			<key code="37" output="Ò"/>
+			<key code="38" output="Ô"/>
+			<key code="39" output="Æ"/>
+			<key code="40" output=""/>
+			<key code="41" output="Ú"/>
+			<key code="42" output="»"/>
+			<key code="43" output="¯"/>
+			<key code="44" output="¿"/>
+			<key code="45" output="˜"/>
+			<key code="46" output="Â"/>
+			<key code="47" output="˘"/>
+			<key code="49" output="&#x00A0;"/><!-- NO-BREAK SPACE -->
+			<key code="50" output="`"/>
+			<key code="66" output="*"/>
+			<key code="70" output="+"/>
+			<key code="72" output="="/>
+			<key code="77" output="/"/>
+		</keyMap>
+
+		<!-- 4: Option+Command -->
+		<keyMap index="4" baseMapSet="base" baseIndex="0">
+			<key code="0" output="å"/>
+			<key code="1" output="ß"/>
+			<key code="2" output="∂"/>
+			<key code="3" output="ƒ"/>
+			<key code="4" output="˙"/>
+			<key code="5" output="©"/>
+			<key code="6" output="Ω"/>
+			<key code="7" output="≈"/>
+			<key code="8" output="ç"/>
+			<key code="9" output="√"/>
+			<key code="10" output="§"/>
+			<key code="11" output="∫"/>
+			<key code="12" output="œ"/>
+			<key code="13" output="∑"/>
+			<key code="14" output="´"/>
+			<key code="15" output="®"/>
+			<key code="16" output="¥"/>
+			<key code="17" output="†"/>
+			<key code="18" output="¡"/>
+			<key code="19" output="™"/>
+			<key code="20" output="£"/>
+			<key code="21" output="¢"/>
+			<key code="22" output="§"/>
+			<key code="23" output="∞"/>
+			<key code="24" output="≠"/>
+			<key code="25" output="ª"/>
+			<key code="26" output="¶"/>
+			<key code="27" output="–"/>
+			<key code="28" output="•"/>
+			<key code="29" output="º"/>
+			<key code="30" output="‘"/>
+			<key code="31" output="ø"/>
+			<key code="32" output="¨"/>
+			<key code="33" output="“"/>
+			<key code="34" output="^"/>
+			<key code="35" output="π"/>
+			<key code="37" output="¬"/>
+			<key code="38" output="∆"/>
+			<key code="39" output="æ"/>
+			<key code="40" output="˚"/>
+			<key code="41" output="…"/>
+			<key code="42" output="«"/>
+			<key code="43" output="≤"/>
+			<key code="44" output="÷"/>
+			<key code="45" output="~"/>
+			<key code="46" output="µ"/>
+			<key code="47" output="≥"/>
+			<key code="49" output="&#x00A0;"/><!-- NO-BREAK SPACE -->
+			<key code="50" output="`"/>
+		</keyMap>
+
+		<!-- 5: Control -->
+		<keyMap index="5" baseMapSet="base" baseIndex="0">
+			<key code="0" output="&#x0001;"/>
+			<key code="1" output="&#x0013;"/>
+			<key code="2" output="&#x0004;"/>
+			<key code="3" output="&#x0006;"/>
+			<key code="4" output="&#x0008;"/>
+			<key code="5" output="&#x0007;"/>
+			<key code="6" output="&#x001A;"/>
+			<key code="7" output="&#x0018;"/>
+			<key code="8" output="&#x0003;"/>
+			<key code="9" output="&#x0016;"/>
+			<key code="10" output="0"/>
+			<key code="11" output="&#x0002;"/>
+			<key code="12" output="&#x0011;"/>
+			<key code="13" output="&#x0017;"/>
+			<key code="14" output="&#x0005;"/>
+			<key code="15" output="&#x0012;"/>
+			<key code="16" output="&#x0019;"/>
+			<key code="17" output="&#x0014;"/>
+			<key code="18" output="1"/>
+			<key code="19" output="2"/>
+			<key code="20" output="3"/>
+			<key code="21" output="4"/>
+			<key code="22" output="&#x001E;"/>
+			<key code="23" output="5"/>
+			<key code="24" output="="/>
+			<key code="25" output="9"/>
+			<key code="26" output="7"/>
+			<key code="27" output="&#x001F;"/>
+			<key code="28" output="8"/>
+			<key code="29" output="0"/>
+			<key code="30" output="&#x001D;"/>
+			<key code="31" output="&#x000F;"/>
+			<key code="32" output="&#x0015;"/>
+			<key code="33" output="&#x001B;"/>
+			<key code="34" output="&#x0009;"/>
+			<key code="35" output="&#x0010;"/>
+			<key code="37" output="&#x000C;"/>
+			<key code="38" output="&#x000A;"/>
+			<key code="39" output="'"/>
+			<key code="40" output="&#x000B;"/>
+			<key code="41" output=";"/>
+			<key code="42" output="&#x001C;"/>
+			<key code="43" output=","/>
+			<key code="44" output="/"/>
+			<key code="45" output="&#x000E;"/>
+			<key code="46" output="&#x000D;"/>
+			<key code="47" output="."/>
+			<key code="49" output=" "/>
+			<key code="50" output="`"/>
+		</keyMap>
+	</keyMapSet>
+
+	<actions>
+		<!-- Triggers & Apple U.S. deadkeys -->
+		<action id="§">
+			<when state="⎄" output="§"/>
+			<when state="none" next="⎄"/>
+		</action>
+		<action id="⌥`">
+			<when state="none" next="⌥`"/>
+		</action>
+		<action id="⌥e">
+			<when state="none" next="⌥e"/>
+		</action>
+		<action id="⌥i">
+			<when state="none" next="⌥i"/>
+		</action>
+		<action id="⌥n">
+			<when state="none" next="⌥n"/>
+		</action>
+		<action id="⌥u">
+			<when state="none" next="⌥u"/>
+		</action>
+
+		<!-- Space -->
+		<action id=" ">
+			<when state="⎄" next="⎄; "/>
+			<when state="⎄; " output="&#x00A0;"/><!-- NO-BREAK SPACE -->
+			<when state="⎄;apos" output="'"/>
+			<when state="⎄;quot" output="&#x0022;"/>
+			<when state="⎄;`" output="`"/>
+			<when state="⎄;," output="¸"/>
+			<when state="⎄;^" output="^"/>
+			<when state="⎄;~" output="~"/>
+			<when state="⌥`" output="`"/>
+			<when state="⌥e" output="´"/>
+			<when state="⌥i" output="ˆ"/>
+			<when state="⌥n" output="˜"/>
+			<when state="⌥u" output="¨"/>
+			<when state="none" output=" "/>
+		</action>
+
+		<!-- Digits (fractions, superscripts, subscripts) -->
+		<action id="0">
+			<when state="⎄;^" output="⁰"/>
+			<when state="⎄;_" output="₀"/>
+			<when state="none" output="0"/>
+		</action>
+		<action id="1">
+			<when state="⎄" next="⎄;1"/>
+			<when state="⎄;^" output="¹"/>
+			<when state="⎄;_" output="₁"/>
+			<when state="none" output="1"/>
+		</action>
+		<action id="2">
+			<when state="⎄" next="⎄;2"/>
+			<when state="⎄;1" output="½"/>
+			<when state="⎄;^" output="²"/>
+			<when state="⎄;_" output="₂"/>
+			<when state="none" output="2"/>
+		</action>
+		<action id="3">
+			<when state="⎄" next="⎄;3"/>
+			<when state="⎄;1" output="⅓"/>
+			<when state="⎄;2" output="⅔"/>
+			<when state="⎄;^" output="³"/>
+			<when state="⎄;_" output="₃"/>
+			<when state="none" output="3"/>
+		</action>
+		<action id="4">
+			<when state="⎄" next="⎄;4"/>
+			<when state="⎄;1" output="¼"/>
+			<when state="⎄;3" output="¾"/>
+			<when state="⎄;^" output="⁴"/>
+			<when state="⎄;_" output="₄"/>
+			<when state="none" output="4"/>
+		</action>
+		<action id="5">
+			<when state="⎄" next="⎄;5"/>
+			<when state="⎄;1" output="⅕"/>
+			<when state="⎄;2" output="⅖"/>
+			<when state="⎄;3" output="⅗"/>
+			<when state="⎄;4" output="⅘"/>
+			<when state="⎄;^" output="⁵"/>
+			<when state="⎄;_" output="₅"/>
+			<when state="none" output="5"/>
+		</action>
+		<action id="6">
+			<when state="⎄;1" output="⅙"/>
+			<when state="⎄;5" output="⅚"/>
+			<when state="⎄;^" output="⁶"/>
+			<when state="⎄;_" output="₆"/>
+			<when state="none" output="6"/>
+		</action>
+		<action id="7">
+			<when state="⎄" next="⎄;7"/>
+			<when state="⎄;^" output="⁷"/>
+			<when state="⎄;_" output="₇"/>
+			<when state="none" output="7"/>
+		</action>
+		<action id="8">
+			<when state="⎄;1" output="⅛"/>
+			<when state="⎄;3" output="⅜"/>
+			<when state="⎄;5" output="⅝"/>
+			<when state="⎄;7" output="⅞"/>
+			<when state="⎄;^" output="⁸"/>
+			<when state="⎄;_" output="₈"/>
+			<when state="none" output="8"/>
+		</action>
+		<action id="9">
+			<when state="⎄;^" output="⁹"/>
+			<when state="⎄;_" output="₉"/>
+			<when state="none" output="9"/>
+		</action>
+
+		<!-- Punctuation & Symbols -->
+		<action id="-">
+			<when state="⎄" next="⎄;-"/>
+			<when state="⎄;-" next="⎄;-;-"/>
+			<when state="⎄;-;-" output="—"/>
+			<when state="⎄;," output="¬"/>
+			<when state="⎄;." output="·"/>
+			<when state="⎄;+" output="±"/>
+			<when state="⎄;:" output="÷"/>
+			<when state="⎄;^" output="⁻"/>
+			<when state="⎄;_" output="₋"/>
+			<when state="⎄;lt" output="←"/>
+			<when state="⎄;L" output="£"/>
+			<when state="⎄;l" output="£"/>
+			<when state="none" output="-"/>
+		</action>
+		<action id="=">
+			<when state="⎄" next="⎄;="/>
+			<when state="⎄;." output="•"/>
+			<when state="⎄;/" output="≠"/>
+			<when state="⎄;~" output="≈"/>
+			<when state="⎄;^" output="⁼"/>
+			<when state="⎄;_" output="₌"/>
+			<when state="⎄;lt" output="≤"/>
+			<when state="⎄;gt" output="≥"/>
+			<when state="⎄;E" output="€"/>
+			<when state="⎄;e" output="€"/>
+			<when state="⎄;Y" output="¥"/>
+			<when state="⎄;y" output="¥"/>
+			<when state="none" output="="/>
+		</action>
+		<action id="apos">
+			<when state="⎄" next="⎄;apos"/>
+			<when state="⎄;," output="‚"/>
+			<when state="⎄;lt" output="‘"/>
+			<when state="⎄;gt" output="’"/>
+			<when state="none" output="'"/>
+		</action>
+		<action id="quot">
+			<when state="⎄" next="⎄;quot"/>
+			<when state="⎄;," output="„"/>
+			<when state="⎄;lt" output="“"/>
+			<when state="⎄;gt" output="”"/>
+			<when state="none" output="&#x0022;"/>
+		</action>
+		<action id="`">
+			<when state="⎄" next="⎄;`"/>
+			<when state="none" output="`"/>
+		</action>
+		<action id=",">
+			<when state="⎄" next="⎄;,"/>
+			<when state="⎄;-" output="¬"/>
+			<when state="⎄;apos" output="‚"/>
+			<when state="⎄;quot" output="„"/>
+			<when state="none" output=","/>
+		</action>
+		<action id=".">
+			<when state="⎄" next="⎄;."/>
+			<when state="⎄;-" output="·"/>
+			<when state="⎄;-;-" output="–"/>
+			<when state="⎄;=" output="•"/>
+			<when state="⎄;." output="…"/>
+			<when state="none" output="."/>
+		</action>
+		<action id="/">
+			<when state="⎄" next="⎄;/"/>
+			<when state="⎄;=" output="≠"/>
+			<when state="⎄;v" output="✓"/>
+			<when state="⎄;x" output="✗"/>
+			<when state="none" output="/"/>
+		</action>
+		<action id="!">
+			<when state="⎄" next="⎄;!"/>
+			<when state="⎄;!" output="¡"/>
+			<when state="⎄;?" output="⸘"/>
+			<when state="none" output="!"/>
+		</action>
+		<action id="#">
+			<when state="⎄" next="⎄;#"/>
+			<when state="⎄;#" output="♯"/>
+			<when state="none" output="#"/>
+		</action>
+		<action id="%">
+			<when state="⎄" next="⎄;%"/>
+			<when state="none" output="%"/>
+		</action>
+		<action id="^">
+			<when state="⎄" next="⎄;^"/>
+			<when state="⎄;^" next="⎄;^;^"/>
+			<when state="none" output="^"/>
+		</action>
+		<action id="_">
+			<when state="⎄" next="⎄;_"/>
+			<when state="⎄;^" next="⎄;^;_"/>
+			<when state="none" output="_"/>
+		</action>
+		<action id="+">
+			<when state="⎄" next="⎄;+"/>
+			<when state="⎄;-" output="±"/>
+			<when state="⎄;^" output="⁺"/>
+			<when state="⎄;_" output="₊"/>
+			<when state="none" output="+"/>
+		</action>
+		<action id="(">
+			<when state="⎄;^" output="⁽"/>
+			<when state="⎄;_" output="₍"/>
+			<when state="none" output="("/>
+		</action>
+		<action id=")">
+			<when state="⎄;^" output="⁾"/>
+			<when state="⎄;_" output="₎"/>
+			<when state="none" output=")"/>
+		</action>
+		<action id="{">
+			<when state="⎄" next="⎄;{"/>
+			<when state="none" output="{"/>
+		</action>
+		<action id="}">
+			<when state="⎄;{" output="∅"/>
+			<when state="none" output="}"/>
+		</action>
+		<action id=":">
+			<when state="⎄" next="⎄;:"/>
+			<when state="⎄;-" output="÷"/>
+			<when state="none" output=":"/>
+		</action>
+		<action id="|">
+			<when state="⎄" next="⎄;|"/>
+			<when state="⎄;^" output="↑"/>
+			<when state="⎄;v" output="↓"/>
+			<when state="⎄;C" output="¢"/>
+			<when state="⎄;c" output="¢"/>
+			<when state="none" output="|"/>
+		</action>
+		<action id="~">
+			<when state="⎄" next="⎄;~"/>
+			<when state="⎄;=" output="≈"/>
+			<when state="⎄;~" output="≈"/>
+			<when state="none" output="~"/>
+		</action>
+		<action id="lt">
+			<when state="⎄" next="⎄;lt"/>
+			<when state="⎄;=" output="⇐"/>
+			<when state="⎄;apos" output="‘"/>
+			<when state="⎄;quot" output="“"/>
+			<when state="⎄;." output="‹"/>
+			<when state="⎄;lt" output="«"/>
+			<when state="none" output="&#x003C;"/>
+		</action>
+		<action id="gt">
+			<when state="⎄" next="⎄;gt"/>
+			<when state="⎄;-" output="→"/>
+			<when state="⎄;=" output="⇒"/>
+			<when state="⎄;lt" output="↔"/>
+			<when state="⎄;apos" output="’"/>
+			<when state="⎄;quot" output="”"/>
+			<when state="⎄;." output="›"/>
+			<when state="⎄;gt" output="»"/>
+			<when state="none" output="&#x003E;"/>
+		</action>
+		<action id="?">
+			<when state="⎄" next="⎄;?"/>
+			<when state="⎄;!" output="‽"/>
+			<when state="⎄;?" output="¿"/>
+			<when state="none" output="?"/>
+		</action>
+
+		<!-- Uppercase letters -->
+		<action id="A">
+			<when state="⎄" next="⎄;A"/>
+			<when state="⎄;apos" output="Á"/>
+			<when state="⎄;`" output="À"/>
+			<when state="⎄;^" output="Â"/>
+			<when state="⎄;quot" output="Ä"/>
+			<when state="⎄;~" output="Ã"/>
+			<when state="⎄;o" output="Å"/>
+			<when state="⎄;L" output="Λ"/>
+			<when state="⌥`" output="À"/>
+			<when state="⌥e" output="Á"/>
+			<when state="⌥i" output="Â"/>
+			<when state="⌥n" output="Ã"/>
+			<when state="⌥u" output="Ä"/>
+			<when state="none" output="A"/>
+		</action>
+		<action id="C">
+			<when state="⎄" next="⎄;C"/>
+			<when state="⎄;," output="Ç"/>
+			<when state="⎄;|" output="¢"/>
+			<when state="⎄;O" output="©"/>
+			<when state="⎄;o" output="©"/>
+			<when state="none" output="C"/>
+		</action>
+		<action id="D">
+			<when state="⎄" next="⎄;D"/>
+			<when state="none" output="D"/>
+		</action>
+		<action id="E">
+			<when state="⎄" next="⎄;E"/>
+			<when state="⎄;apos" output="É"/>
+			<when state="⎄;`" output="È"/>
+			<when state="⎄;^" output="Ê"/>
+			<when state="⎄;quot" output="Ë"/>
+			<when state="⎄;=" output="€"/>
+			<when state="⎄;A" output="Æ"/>
+			<when state="⎄;D" output="Δ"/>
+			<when state="⎄;O" output="Œ"/>
+			<when state="⌥`" output="È"/>
+			<when state="⌥e" output="É"/>
+			<when state="⌥i" output="Ê"/>
+			<when state="⌥u" output="Ë"/>
+			<when state="none" output="E"/>
+		</action>
+		<action id="I">
+			<when state="⎄;apos" output="Í"/>
+			<when state="⎄;`" output="Ì"/>
+			<when state="⎄;^" output="Î"/>
+			<when state="⎄;quot" output="Ï"/>
+			<when state="⎄;P" output="Π"/>
+			<when state="⌥`" output="Ì"/>
+			<when state="⌥e" output="Í"/>
+			<when state="⌥i" output="Î"/>
+			<when state="⌥u" output="Ï"/>
+			<when state="none" output="I"/>
+		</action>
+		<action id="L">
+			<when state="⎄" next="⎄;L"/>
+			<when state="⎄;-" output="£"/>
+			<when state="none" output="L"/>
+		</action>
+		<action id="M">
+			<when state="⎄" next="⎄;M"/>
+			<when state="⎄;O" output="Ω"/>
+			<when state="⎄;T" output="™"/>
+			<when state="none" output="M"/>
+		</action>
+		<action id="N">
+			<when state="⎄" next="⎄;N"/>
+			<when state="⎄;~" output="Ñ"/>
+			<when state="⌥n" output="Ñ"/>
+			<when state="none" output="N"/>
+		</action>
+		<action id="O">
+			<when state="⎄" next="⎄;O"/>
+			<when state="⎄;apos" output="Ó"/>
+			<when state="⎄;`" output="Ò"/>
+			<when state="⎄;^" output="Ô"/>
+			<when state="⎄;quot" output="Ö"/>
+			<when state="⎄;~" output="Õ"/>
+			<when state="⎄;/" output="Ø"/>
+			<when state="⎄;N" output="№"/>
+			<when state="⎄;O" output="∞"/>
+			<when state="⌥`" output="Ò"/>
+			<when state="⌥e" output="Ó"/>
+			<when state="⌥i" output="Ô"/>
+			<when state="⌥n" output="Õ"/>
+			<when state="⌥u" output="Ö"/>
+			<when state="none" output="O"/>
+		</action>
+		<action id="P">
+			<when state="⎄" next="⎄;P"/>
+			<when state="⎄;P" output="¶"/>
+			<when state="none" output="P"/>
+		</action>
+		<action id="R">
+			<when state="⎄;O" output="®"/>
+			<when state="⎄;o" output="®"/>
+			<when state="none" output="R"/>
+		</action>
+		<action id="S">
+			<when state="⎄" next="⎄;S"/>
+			<when state="⎄;S" output="ẞ"/>
+			<when state="none" output="S"/>
+		</action>
+		<action id="T">
+			<when state="⎄" next="⎄;T"/>
+			<when state="none" output="T"/>
+		</action>
+		<action id="U">
+			<when state="⎄;apos" output="Ú"/>
+			<when state="⎄;`" output="Ù"/>
+			<when state="⎄;^" output="Û"/>
+			<when state="⎄;quot" output="Ü"/>
+			<when state="⎄;M" output="Μ"/>
+			<when state="⌥`" output="Ù"/>
+			<when state="⌥e" output="Ú"/>
+			<when state="⌥i" output="Û"/>
+			<when state="⌥u" output="Ü"/>
+			<when state="none" output="U"/>
+		</action>
+		<action id="Y">
+			<when state="⎄" next="⎄;Y"/>
+			<when state="⎄;apos" output="Ý"/>
+			<when state="⎄;quot" output="Ÿ"/>
+			<when state="⎄;=" output="¥"/>
+			<when state="⌥u" output="Ÿ"/>
+			<when state="none" output="Y"/>
+		</action>
+
+		<!-- Lowercase letters -->
+		<action id="a">
+			<when state="⎄" next="⎄;a"/>
+			<when state="⎄;apos" output="á"/>
+			<when state="⎄;`" output="à"/>
+			<when state="⎄;^" output="â"/>
+			<when state="⎄;^;^" output="ᵃ"/>
+			<when state="⎄;^;_" output="ª"/>
+			<when state="⎄;quot" output="ä"/>
+			<when state="⎄;~" output="ã"/>
+			<when state="⎄;o" output="å"/>
+			<when state="⎄;l" output="λ"/>
+			<when state="⎄;t" next="⎄;t;a"/>
+			<when state="⌥`" output="à"/>
+			<when state="⌥e" output="á"/>
+			<when state="⌥i" output="â"/>
+			<when state="⌥n" output="ã"/>
+			<when state="⌥u" output="ä"/>
+			<when state="none" output="a"/>
+		</action>
+		<action id="b">
+			<when state="⎄;t;a" output="⇥"/>
+			<when state="none" output="b"/>
+		</action>
+		<action id="c">
+			<when state="⎄" next="⎄;c"/>
+			<when state="⎄;," output="ç"/>
+			<when state="⎄;|" output="¢"/>
+			<when state="⎄;O" output="©"/>
+			<when state="⎄;o" output="©"/>
+			<when state="⎄;e;s" output="⎋"/>
+			<when state="none" output="c"/>
+		</action>
+		<action id="d">
+			<when state="⎄" next="⎄;d"/>
+			<when state="⎄;c;m" output="⌘"/>
+			<when state="none" output="d"/>
+		</action>
+		<action id="e">
+			<when state="⎄" next="⎄;e"/>
+			<when state="⎄;apos" output="é"/>
+			<when state="⎄;`" output="è"/>
+			<when state="⎄;^" output="ê"/>
+			<when state="⎄;^;^" output="ᵉ"/>
+			<when state="⎄;quot" output="ë"/>
+			<when state="⎄;=" output="€"/>
+			<when state="⎄;a" output="æ"/>
+			<when state="⎄;d" output="δ"/>
+			<when state="⎄;o" output="œ"/>
+			<when state="⌥`" output="è"/>
+			<when state="⌥e" output="é"/>
+			<when state="⌥i" output="ê"/>
+			<when state="⌥u" output="ë"/>
+			<when state="none" output="e"/>
+		</action>
+		<action id="f">
+			<when state="⎄;s;h" output="⇧"/>
+			<when state="none" output="f"/>
+		</action>
+		<action id="h">
+			<when state="⎄;s" next="⎄;s;h"/>
+			<when state="none" output="h"/>
+		</action>
+		<action id="i">
+			<when state="⎄;apos" output="í"/>
+			<when state="⎄;`" output="ì"/>
+			<when state="⎄;^" output="î"/>
+			<when state="⎄;^;^" output="ⁱ"/>
+			<when state="⎄;quot" output="ï"/>
+			<when state="⎄;p" output="π"/>
+			<when state="⌥`" output="ì"/>
+			<when state="⌥e" output="í"/>
+			<when state="⌥i" output="î"/>
+			<when state="⌥u" output="ï"/>
+			<when state="none" output="i"/>
+		</action>
+		<action id="l">
+			<when state="⎄" next="⎄;l"/>
+			<when state="⎄;-" output="£"/>
+			<when state="⎄;c;t" output="⌃"/>
+			<when state="none" output="l"/>
+		</action>
+		<action id="m">
+			<when state="⎄" next="⎄;m"/>
+			<when state="⎄;c" next="⎄;c;m"/>
+			<when state="⎄;o" output="ω"/>
+			<when state="⎄;t" output="™"/>
+			<when state="none" output="m"/>
+		</action>
+		<action id="n">
+			<when state="⎄;~" output="ñ"/>
+			<when state="⎄;^;^" output="ⁿ"/>
+			<when state="⌥n" output="ñ"/>
+			<when state="none" output="n"/>
+		</action>
+		<action id="o">
+			<when state="⎄" next="⎄;o"/>
+			<when state="⎄;apos" output="ó"/>
+			<when state="⎄;`" output="ò"/>
+			<when state="⎄;^" output="ô"/>
+			<when state="⎄;^;^" output="ᵒ"/>
+			<when state="⎄;^;_" output="º"/>
+			<when state="⎄;quot" output="ö"/>
+			<when state="⎄;~" output="õ"/>
+			<when state="⎄;/" output="ø"/>
+			<when state="⎄;%" output="‰"/>
+			<when state="⎄;N" output="№"/>
+			<when state="⎄;o" output="°"/>
+			<when state="⌥`" output="ò"/>
+			<when state="⌥e" output="ó"/>
+			<when state="⌥i" output="ô"/>
+			<when state="⌥n" output="õ"/>
+			<when state="⌥u" output="ö"/>
+			<when state="none" output="o"/>
+		</action>
+		<action id="p">
+			<when state="⎄" next="⎄;p"/>
+			<when state="⎄;o" next="⎄;o;p"/>
+			<when state="none" output="p"/>
+		</action>
+		<action id="r">
+			<when state="⎄;O" output="®"/>
+			<when state="⎄;o" output="®"/>
+			<when state="none" output="r"/>
+		</action>
+		<action id="s">
+			<when state="⎄" next="⎄;s"/>
+			<when state="⎄;e" next="⎄;e;s"/>
+			<when state="⎄;o" output="§"/>
+			<when state="⎄;s" output="ß"/>
+			<when state="none" output="s"/>
+		</action>
+		<action id="t">
+			<when state="⎄" next="⎄;t"/>
+			<when state="⎄;c" next="⎄;c;t"/>
+			<when state="⎄;o;p" output="⌥"/>
+			<when state="none" output="t"/>
+		</action>
+		<action id="u">
+			<when state="⎄;apos" output="ú"/>
+			<when state="⎄;`" output="ù"/>
+			<when state="⎄;^" output="û"/>
+			<when state="⎄;quot" output="ü"/>
+			<when state="⎄;m" output="μ"/>
+			<when state="⌥`" output="ù"/>
+			<when state="⌥e" output="ú"/>
+			<when state="⌥i" output="û"/>
+			<when state="⌥u" output="ü"/>
+			<when state="none" output="u"/>
+		</action>
+		<action id="v">
+			<when state="⎄" next="⎄;v"/>
+			<when state="none" output="v"/>
+		</action>
+		<action id="x">
+			<when state="⎄" next="⎄;x"/>
+			<when state="⎄;o" output="¤"/>
+			<when state="⎄;x" output="×"/>
+			<when state="none" output="x"/>
+		</action>
+		<action id="y">
+			<when state="⎄" next="⎄;y"/>
+			<when state="⎄;apos" output="ý"/>
+			<when state="⎄;quot" output="ÿ"/>
+			<when state="⎄;=" output="¥"/>
+			<when state="⌥u" output="ÿ"/>
+			<when state="none" output="y"/>
+		</action>
+	</actions>
+
+	<terminators>
+		<!-- Apple U.S. deadkeys -->
+		<when state="⌥`" output="`"/>
+		<when state="⌥e" output="´"/>
+		<when state="⌥i" output="ˆ"/>
+		<when state="⌥n" output="˜"/>
+		<when state="⌥u" output="¨"/>
+
+		<!-- Compose states -->
+		<when state="⎄" output=""/>
+		<when state="⎄; " output=" "/>
+		<when state="⎄;1" output="1"/>
+		<when state="⎄;2" output="2"/>
+		<when state="⎄;3" output="3"/>
+		<when state="⎄;4" output="4"/>
+		<when state="⎄;5" output="5"/>
+		<when state="⎄;7" output="7"/>
+		<when state="⎄;-" output="-"/>
+		<when state="⎄;-;-" output="--"/>
+		<when state="⎄;=" output="="/>
+		<when state="⎄;apos" output="'"/>
+		<when state="⎄;quot" output="&#x0022;"/>
+		<when state="⎄;`" output="`"/>
+		<when state="⎄;," output=","/>
+		<when state="⎄;." output="."/>
+		<when state="⎄;/" output="/"/>
+		<when state="⎄;!" output="!"/>
+		<when state="⎄;#" output="#"/>
+		<when state="⎄;%" output="%"/>
+		<when state="⎄;^" output="^"/>
+		<when state="⎄;^;^" output="^^"/>
+		<when state="⎄;^;_" output="^_"/>
+		<when state="⎄;_" output="_"/>
+		<when state="⎄;+" output="+"/>
+		<when state="⎄;{" output="{"/>
+		<when state="⎄;:" output=":"/>
+		<when state="⎄;|" output="|"/>
+		<when state="⎄;~" output="~"/>
+		<when state="⎄;lt" output="&#x003C;"/>
+		<when state="⎄;gt" output="&#x003E;"/>
+		<when state="⎄;?" output="?"/>
+		<when state="⎄;A" output="A"/>
+		<when state="⎄;C" output="C"/>
+		<when state="⎄;D" output="D"/>
+		<when state="⎄;E" output="E"/>
+		<when state="⎄;L" output="L"/>
+		<when state="⎄;M" output="M"/>
+		<when state="⎄;N" output="N"/>
+		<when state="⎄;O" output="O"/>
+		<when state="⎄;P" output="P"/>
+		<when state="⎄;S" output="S"/>
+		<when state="⎄;T" output="T"/>
+		<when state="⎄;Y" output="Y"/>
+		<when state="⎄;a" output="a"/>
+		<when state="⎄;c" output="c"/>
+		<when state="⎄;c;m" output="cm"/>
+		<when state="⎄;c;t" output="ct"/>
+		<when state="⎄;d" output="d"/>
+		<when state="⎄;e" output="e"/>
+		<when state="⎄;e;s" output="es"/>
+		<when state="⎄;l" output="l"/>
+		<when state="⎄;m" output="m"/>
+		<when state="⎄;o" output="o"/>
+		<when state="⎄;o;p" output="op"/>
+		<when state="⎄;p" output="p"/>
+		<when state="⎄;s" output="s"/>
+		<when state="⎄;s;h" output="sh"/>
+		<when state="⎄;t" output="t"/>
+		<when state="⎄;t;a" output="ta"/>
+		<when state="⎄;v" output="v"/>
+		<when state="⎄;x" output="x"/>
+		<when state="⎄;y" output="y"/>
+	</terminators>
+</keyboard>

@@ -251,12 +251,13 @@ if ./base/.usr/bin/_onmacos ; then
     cp -fR karabiner/.config/karabiner/karabiner.json ~/.config/karabiner/
     osascript -e 'tell application "Karabiner-Elements" to activate'
 
-    ## Compose key keybindings
-    [[ -d ~/Library/KeyBindings ]] || mkdir -p ~/Library/KeyBindings
+    ## Compose key
     # /!\ This requires Karabiner's `right_command -> non_us_backslash` mapping
     # /!\ Symlinking doesn't work for this file
-    cp -fR base-macos/Library/KeyBindings/DefaultKeyBinding.dict ~/Library/KeyBindings
     # Disable the character palette when holding a key (applications need to be restarted)
+    [[ -d ~/"Library/Keyboard Layouts" ]] || mkdir -p ~/"Library/Keyboard Layouts"
+    cp -f _macos-misc/ME.keylayout ~/"Library/Keyboard Layouts"
+    _macos-misc/install-keylayout.swift
     defaults write -g ApplePressAndHoldEnabled -bool false
 
     ### pinentry-mac

@@ -246,9 +246,9 @@ if ./base/.usr/bin/_onmacos ; then
 
     ## Karabiner
     osascript -e 'quit app "Karabiner-Elements"'
-    [[ -d ~/.config/karabiner ]] || mkdir -p ~/.config/karabiner/
     # /!\ Symlinking doesn't work for this file
-    cp -fR karabiner/.config/karabiner/karabiner.json ~/.config/karabiner/
+    [[ -d ~/.config/karabiner ]] || mkdir -p ~/.config/karabiner/
+    cp -f karabiner/.config/karabiner/karabiner.json ~/.config/karabiner/
     osascript -e 'tell application "Karabiner-Elements" to activate'
 
     ## Compose key

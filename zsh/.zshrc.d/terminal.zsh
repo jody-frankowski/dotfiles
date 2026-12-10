@@ -38,11 +38,6 @@
   print -ru2 -- "terminfo: database appears unusable; leaving TERM=$TERM"
 }
 
-# Colored less and manpages
-# See `man -P "$PAGER -p '-Dxcolor'" less`
-export LESS='-i -M -R -j4 --use-color -DCwk -DEr~ -DNr -DPw~ -DSw~'
-export MANPAGER='less -Dd+r -Dk+r -Dsw~ -Dug*'
-
 _term-title-set () {
     # Sets the terminal window title with the following OSC:
     # https://invisible-island.net/xterm/ctlseqs/ctlseqs.html#h3-Operating-System-Commands

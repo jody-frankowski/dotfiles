@@ -45,10 +45,11 @@ export PAGER=less
 # -M show line numbers in prompt
 # -R interpret ANSI color escape sequences
 # -j4 search results will be 4 lines lower than the top of the screen
+# --no-edit-warn Suppress the `WARNING: This file was viewed via LESSOPEN` warning
 # --no-paste Enable bracketed paste: E.g. pasting `q` shouldn't exit less.
 # --use-color Eanble colored text
 # For the -D options, see `man -P "$PAGER -p '-Dxcolor'" less`
-export LESS='-i -M -R -j4 --no-paste --use-color -DCwk -DEr~ -DNr -DPw~ -DSw~'
+export LESS='-i -M -R -j4 --no-edit-warn --no-paste --use-color -DCwk -DEr~ -DNr -DPw~ -DSw~'
 
 # Set man pager color options
 export MANPAGER='less -Dd+r -Dk+r -Dsw~ -Dug*'

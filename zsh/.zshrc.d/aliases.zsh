@@ -14,8 +14,8 @@ alias -g G='| g'
 alias -g GV='| g -v'
 alias -g H='| head'
 alias -g HD='| hexdump -C'
-alias -g L='2>&1 | zless'
-alias -g LNE='| zless'
+alias -g L='2>&1 | less'
+alias -g LNE='| less'
 # Pipe Print: Print stdin and if the user accepts forward it to stdout.
 # TODO Print input split on `\0` for commands that expect `\0` separated input.
 alias -g PP='| tee "$(tty)" | { _pp_var="$(< /dev/stdin)" } ; echo -n "Is this content ok for the next commands? Press Enter to continue or C-c to abort. " >&2 ; read ; echo -n "${_pp_var}"'
@@ -90,10 +90,9 @@ alias umount='sudo umount'
 _onmacos && alias ifconfig='ifconfig -f inet:cidr,inet6:cidr'
 
 # cat / less
-alias cat=zstdcat
+alias less='less --follow-name'
 alias zcat=zstdcat
-alias less='zless --follow-name'
-alias zless=zstdless
+alias zless='zstdless --follow-name'
 
 # ls
 alias ls='lsd --group-directories-first'

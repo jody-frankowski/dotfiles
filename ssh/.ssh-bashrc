@@ -106,8 +106,7 @@ alias latr='lat -r'
 
 # Misc
 export LESS='-i -M -R -j4'
-command -v zless    >/dev/null && alias less=zless
-command -v zstdless >/dev/null && alias less=zstdless
+command -v zstdless >/dev/null && alias zless=zstdless
 
 alias cpv='rsync -avP'
 alias cpvr='rsync -avP --inplace --size-only -i'

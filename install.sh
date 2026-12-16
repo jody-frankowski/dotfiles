@@ -114,9 +114,9 @@ if ./base/.usr/bin/_onmacos ; then
         karabiner-elements
         lulu
         oversight
-        rectangle
         stats
         vlc
+        vorssaint
     )
     for cask in "${casks[@]}" ; do
         [[ -d "${BREW_PREFIX}/Caskroom/${cask}" ]] || brew install -y --cask "${cask}"
@@ -268,12 +268,6 @@ if ./base/.usr/bin/_onmacos ; then
     ### Preview
     # Disable named annotations
     defaults write com.apple.preview PVGeneralUseUserName -bool false
-
-    ### Rectangle
-    # Hide menu bar icon
-    defaults write com.knollsoft.Rectangle hideMenubarIcon -bool true
-    # Launch on login
-    defaults write com.knollsoft.Rectangle launchOnLogin -bool true
 
     ### Screensaver
     # Require a password immediately after enabling the screensaver
